@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Cloud, Cpu, Terminal } from "lucide-react";
 import { PILLARS, PROFILE, UI, EXPERIENCE, CERTIFICATIONS, PROJECTS } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
-import avatar from "@/assets/niyantaben-profile.jpg.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -75,7 +75,14 @@ function Home() {
                 <span className="h-2.5 w-2.5 rounded-full bg-success" />
                 <span className="ml-3 font-mono text-xs text-muted-foreground">~/niyanta</span>
               </div>
-              <img src={avatar.url} alt={PROFILE.name} className="aspect-square w-full object-cover" />
+              <div className="aspect-square w-full flex flex-col justify-center p-6 bg-secondary/30 font-mono text-xs space-y-2">
+                <p className="text-primary font-semibold">$ terraform plan</p>
+                <p className="text-muted-foreground">+ aws_vpc.main (10.0.0.0/16)</p>
+                <p className="text-muted-foreground">+ aws_subnet.public_a</p>
+                <p className="text-muted-foreground">+ docker_container.app</p>
+                <p className="text-success font-semibold pt-2">Plan: 3 to add, 0 to change, 0 to destroy.</p>
+              </div>
+
               <div className="space-y-1 border-t border-border p-4 font-mono text-xs text-muted-foreground">
                 <p>
                   <span className="text-primary">$</span> terraform apply
