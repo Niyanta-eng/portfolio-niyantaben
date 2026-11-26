@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Cloud, Menu, Moon, Sun, X } from "lucide-react";
-import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { PROFILE, UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
