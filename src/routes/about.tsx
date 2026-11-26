@@ -1,78 +1,91 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { CAPABILITIES, EXPERIENCE } from "@/data/portfolio";
+import { createFileRoute } from "@tanstack/react-router";
+import { Briefcase, GraduationCap } from "lucide-react";
+import { EDUCATION, EXPERIENCE, LANGUAGES, PILLARS, PROFILE, UI, type TimelineItem } from "@/data/profile";
+import { usePrefs } from "@/lib/i18n";
+import { SectionHeading } from "@/components/site/SectionHeading";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Niyanta Patoliya" },
+      { title: "About — Niyantaben Patoliya, Cloud Engineer" },
       {
         name: "description",
-        content: "Background, design philosophy, and experience of Niyanta Patoliya.",
+        content: "Experience at Deutsche Rentenversicherung, teaching background, cloud training at DCI, MCA and BCA degrees, and languages.",
       },
-      { property: "og:title", content: "About — Niyanta Patoliya" },
-      {
-        property: "og:description",
-        content: "Background, design philosophy, and experience of Niyanta Patoliya.",
-      },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "About Niyantaben Patoliya" },
+      { property: "og:description", content: "Experience, education, and languages of a Junior Cloud Engineer in Germany." },
     ],
   }),
-  component: AboutPage,
+  component: About,
 });
 
-function AboutPage() {
+function Timeline({ items, icon: Icon }: { items: TimelineItem[]; icon: typeof Briefcase }) {
+  const { t } = usePrefs();
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
-      <h1 className="font-display text-5xl tracking-tight sm:text-6xl">
-        Designing with clarity, restraint, and craft.
-      </h1>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        I&apos;m Niyanta Patoliya, an independent product and brand designer partnering with
-        founders, studios, and cultural institutions to build thoughtful digital products and
-        lasting visual identities.
-      </p>
+    <ol className="relative space-y-8 border-l border-border pl-8">
+      {items.map((item) => (
+        <li key={item.org + item.title.en} className="relative">
+          <span className="absolute -left-[45px] flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card">
+            <Icon className="h-4 w-4 text-primary" />
+          </span>
+          <div className="rounded-xl border border-border bg-card p-6">
+            <p className="font-mono text-xs text-primary">{t(item.period)}</p>
+            <h3 className="mt-2 text-lg font-semibold">{t(item.title)}</h3>
+            <p className="text-sm text-muted-foreground">{item.org}</p>
+            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+              {item.points.map((p) => (
+                <li key={p.en} className="flex gap-2">
+                  <span className="text-primary">▹</span>
+                  <span>{t(p)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
-      <section className="mt-16 border-t border-border pt-12">
-        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Experience</h2>
-        <div className="mt-8 divide-y divide-border">
-          {EXPERIENCE.map((item) => (
-            <div
-              key={item.period}
-              className="flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-baseline"
-            >
-              <div>
-                <p className="font-medium text-foreground">{item.role}</p>
-                <p className="text-sm text-muted-foreground">{item.place}</p>
-              </div>
-              <span className="text-sm text-muted-foreground">{item.period}</span>
+function About() {
+  const { t } = usePrefs();
+  return (
+    <div className="mx-auto max-w-5xl px-5 py-16">
+      <section>
+        <SectionHeading index="01" title={t(UI.aboutTitle)} />
+        <p className="text-lg leading-relaxed">{t(PROFILE.intro)}</p>
+        <p className="mt-4 leading-relaxed text-muted-foreground">{t(PROFILE.about)}</p>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          {PILLARS.map((p) => (
+            <div key={p.title.en} className="rounded-xl border border-border bg-card p-6">
+              <h3 className="font-semibold text-primary">{t(p.title)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(p.text)}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-16 border-t border-border pt-12">
-        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Focus Areas</h2>
-        <div className="mt-8 grid gap-8 md:grid-cols-3">
-          {CAPABILITIES.map((item) => (
-            <div key={item.title}>
-              <h3 className="font-medium text-foreground">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {item.description}
-              </p>
+      <section className="mt-20">
+        <SectionHeading index="02" title={t(UI.experience)} />
+        <Timeline items={EXPERIENCE} icon={Briefcase} />
+      </section>
+
+      <section className="mt-20">
+        <SectionHeading index="03" title={t(UI.education)} />
+        <Timeline items={EDUCATION} icon={GraduationCap} />
+      </section>
+
+      <section className="mt-20">
+        <SectionHeading index="04" title={t(UI.languages)} />
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+          {LANGUAGES.map((l) => (
+            <div key={l.name.en} className="rounded-xl border border-border bg-card p-5 text-center">
+              <p className="font-semibold">{t(l.name)}</p>
+              <p className="mt-1 font-mono text-sm text-primary">{t(l.level)}</p>
             </div>
           ))}
         </div>
       </section>
-
-      <div className="mt-16 border-t border-border pt-10">
-        <Link
-          to="/contact"
-          className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          Get in touch
-        </Link>
-      </div>
     </div>
   );
 }

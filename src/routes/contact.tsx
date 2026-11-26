@@ -1,127 +1,99 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Github, Mail, MapPin } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { FAQ, PROFILE, UI } from "@/data/profile";
+import { usePrefs } from "@/lib/i18n";
+import { SectionHeading } from "@/components/site/SectionHeading";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Niyanta Patoliya" },
+      { title: "Contact — Niyantaben Patoliya" },
       {
         name: "description",
-        content: "Start a conversation about product design, brand identity, or collaborations.",
+        content: "Get in touch with Niyantaben Patoliya, Junior Cloud Engineer based in Pegnitz, Germany. Open to remote, hybrid, and on-site roles.",
       },
-      { property: "og:title", content: "Contact — Niyanta Patoliya" },
-      {
-        property: "og:description",
-        content: "Start a conversation about product design, brand identity, or collaborations.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "Contact Niyantaben Patoliya" },
+      { property: "og:description", content: "Email, GitHub, and recruiter FAQ for a Junior Cloud Engineer in Germany." },
     ],
   }),
-  component: ContactPage,
+  component: Contact,
 });
 
-function ContactPage() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+const fieldClass =
+  "w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-primary";
 
-  function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setError("Please fill out your name, email, and project details.");
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    setError(null);
-    setSubmitted(true);
-  }
+function Contact() {
+  const { t } = usePrefs();
+  const [sent, setSent] = useState(false);
+
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const body = `${String(data.get("message"))}\n\n— ${String(data.get("name"))} (${String(data.get("email"))})`;
+    window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(String(data.get("subject")))}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  };
 
   return (
-    <section className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
-      <h1 className="font-display text-5xl tracking-tight sm:text-6xl">Let&apos;s work together.</h1>
-      <p className="mt-4 text-base text-muted-foreground">
-        Share a brief note about your timeline and goals, or email directly at{" "}
-        <a href="mailto:hello@niyantapatoliya.com" className="text-primary hover:underline">
-          hello@niyantapatoliya.com
-        </a>
-        .
-      </p>
-
-      {submitted ? (
-        <div className="mt-10 rounded-lg border border-border bg-secondary/50 p-8">
-          <h2 className="font-display text-3xl text-foreground">Thank you, {name.trim()}.</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Your inquiry has been noted. I&apos;ll reply to {email.trim()} within two business days.
+    <div className="mx-auto max-w-5xl px-5 py-16">
+      <SectionHeading index="01" title={t(UI.contactTitle)} />
+      <div className="grid gap-6 md:grid-cols-[1fr_1.4fr]">
+        <div className="space-y-4 rounded-xl border border-border bg-card p-6">
+          <h3 className="font-semibold">{t(UI.profileDetails)}</h3>
+          <a href={`mailto:${PROFILE.email}`} className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
+            <Mail className="h-4 w-4 text-primary" /> {PROFILE.email}
+          </a>
+          <p className="flex items-center gap-3 text-sm text-muted-foreground">
+            <MapPin className="h-4 w-4 text-primary" /> {PROFILE.location}
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              setName("");
-              setEmail("");
-              setMessage("");
-              setSubmitted(false);
-            }}
-            className="mt-6 rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
-          >
-            Send another message
-          </button>
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
+            <Github className="h-4 w-4 text-primary" /> github.com/Niyanta-cloud
+          </a>
         </div>
-      ) : (
-        <form onSubmit={handleSubmit} noValidate className="mt-10 space-y-6">
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-foreground">
-              Name
+
+        <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-border bg-card p-6">
+          <h3 className="font-semibold">{t(UI.sendMessage)}</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="space-y-1.5 text-sm">
+              <span>{t(UI.name)} *</span>
+              <input name="name" required className={fieldClass} />
             </label>
-            <input
-              id="name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name"
-              className="mt-2 w-full rounded-md border border-input bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
-            />
-          </div>
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-foreground">
-              Email
+            <label className="space-y-1.5 text-sm">
+              <span>{t(UI.email)} *</span>
+              <input name="email" type="email" required className={fieldClass} />
             </label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="mt-2 w-full rounded-md border border-input bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
-            />
           </div>
-          <div>
-            <label htmlFor="message" className="block text-sm font-medium text-foreground">
-              Project details
-            </label>
-            <textarea
-              id="message"
-              rows={5}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Tell me about your project, timeline, and goals..."
-              className="mt-2 w-full rounded-md border border-input bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
-            />
-          </div>
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          <label className="block space-y-1.5 text-sm">
+            <span>{t(UI.subject)} *</span>
+            <input name="subject" required className={fieldClass} />
+          </label>
+          <label className="block space-y-1.5 text-sm">
+            <span>{t(UI.message)} *</span>
+            <textarea name="message" required rows={5} className={fieldClass} />
+          </label>
           <button
             type="submit"
-            className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Send inquiry
+            {t(UI.send)}
           </button>
+          {sent && <p className="text-sm text-success">{t(UI.sentNote)}</p>}
         </form>
-      )}
-    </section>
+      </div>
+
+      <section className="mt-20">
+        <SectionHeading index="02" title={t(UI.faq)} />
+        <Accordion type="single" collapsible className="rounded-xl border border-border bg-card px-6">
+          {FAQ.map((f, i) => (
+            <AccordionItem key={f.q.en} value={`q${i}`} className="last:border-b-0">
+              <AccordionTrigger className="text-left">{t(f.q)}</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">{t(f.a)}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+    </div>
   );
 }

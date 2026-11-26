@@ -12,6 +12,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { PrefsProvider } from "@/lib/i18n";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 
 function NotFoundComponent() {
   return (
@@ -75,37 +78,27 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Each content route, / included, sets its own head(). Never add og:image or twitter:image here.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Niyanta Patoliya — Product & Brand Designer" },
+      { title: "Niyantaben Patoliya — Junior Cloud Engineer & Software Developer" },
       {
         name: "description",
-        content: "Selected product design, brand identity, and digital experience work by Niyanta Patoliya.",
+        content: "Portfolio of Niyantaben Patoliya, Junior Cloud Engineer and Software Developer working with AWS, Terraform, Docker, and Linux.",
       },
-      { name: "author", content: "Niyanta Patoliya" },
-      { property: "og:title", content: "Niyanta Patoliya — Product & Brand Designer" },
-      {
-        property: "og:description",
-        content: "Selected product design, brand identity, and digital experience work by Niyanta Patoliya.",
-      },
+      { name: "author", content: "Niyantaben Patoliya" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap",
       },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -117,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -134,56 +127,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col bg-background text-foreground">
-        <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-            <Link to="/" className="font-display text-2xl tracking-tight text-foreground">
-              Niyanta Patoliya
-            </Link>
-            <nav className="flex items-center gap-6 text-sm font-medium">
-              <Link
-                to="/work"
-                className="text-muted-foreground transition-colors hover:text-foreground"
-                activeProps={{ className: "text-foreground" }}
-              >
-                Work
-              </Link>
-              <Link
-                to="/about"
-                className="text-muted-foreground transition-colors hover:text-foreground"
-                activeProps={{ className: "text-foreground" }}
-              >
-                About
-              </Link>
-              <Link
-                to="/contact"
-                className="rounded-full bg-primary px-4 py-1.5 text-primary-foreground transition-opacity hover:opacity-90"
-              >
-                Contact
-              </Link>
-            </nav>
-          </div>
-        </header>
-        <main className="flex-1">
-          <Outlet />
-        </main>
-        <footer className="border-t border-border/70 bg-secondary/40">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Niyanta Patoliya. All rights reserved.</p>
-            <div className="flex items-center gap-6">
-              <Link to="/work" className="transition-colors hover:text-foreground">
-                Work
-              </Link>
-              <Link to="/about" className="transition-colors hover:text-foreground">
-                About
-              </Link>
-              <Link to="/contact" className="transition-colors hover:text-foreground">
-                Contact
-              </Link>
-            </div>
-          </div>
-        </footer>
-      </div>
+      <PrefsProvider>
+        <div className="flex min-h-screen flex-col bg-background text-foreground">
+          <SiteHeader />
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          <SiteFooter />
+        </div>
+      </PrefsProvider>
     </QueryClientProvider>
   );
 }
