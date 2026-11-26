@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
+import { Cloud, Menu, Moon, Sun, X } from "lucide-react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { PROFILE, UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
-import avatar from "@/assets/niyantaben-profile.jpg.asset.json";
+
 
 const LINKS = [
   { to: "/about", label: UI.navAbout },
@@ -20,7 +21,10 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <img src={avatar.url} alt={PROFILE.name} className="h-9 w-9 rounded-full object-cover ring-2 ring-primary/40" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 ring-2 ring-primary/40 text-primary">
+          <Cloud className="h-4 w-4" />
+        </div>
+
           <span className="font-display text-base font-semibold tracking-tight sm:text-lg">{PROFILE.name}</span>
         </Link>
 
