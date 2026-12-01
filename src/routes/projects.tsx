@@ -10,7 +10,7 @@ export const Route = createFileRoute("/projects")({
       { title: "Projects — Niyantaben Patoliya" },
       {
         name: "description",
-        content: "Terraform + AWS infrastructure, the FoodLine Android app, and web applications built by Niyantaben Patoliya.",
+        content: "Terraform + AWS infrastructure, the Cloud Engineer IHK project, the FoodLine Android app, and web applications built by Niyantaben Patoliya.",
       },
       { property: "og:title", content: "Projects — Niyantaben Patoliya" },
       { property: "og:description", content: "Cloud infrastructure, mobile, and web projects." },

@@ -175,6 +175,17 @@ export const PROJECTS: { title: string; kind: L; text: L; tags: string[]; inProg
     link: "https://github.com/Niyanta-cloud/AWS-Serverless-Order-Management-System",
   },
   {
+    title: "Cloud Engineer IHK",
+    kind: { en: "IHK further education · Cloud project", de: "IHK-Weiterbildung · Cloud-Projekt" },
+    text: {
+      en: "Cloud Engineer IHK programme project — planning, automating and operating cloud infrastructure with AWS, Terraform, Docker and Linux.",
+      de: "Projekt im Rahmen der IHK-Weiterbildung Cloud Engineer – Planung, Automatisierung und Betrieb von Cloud-Infrastruktur mit AWS, Terraform, Docker und Linux.",
+    },
+    tags: ["AWS", "Terraform", "Docker", "Linux", "IHK"],
+    inProgress: true,
+    link: "https://github.com/Niyanta-cloud",
+  },
+  {
     title: "FoodLine",
     kind: { en: "Master's project · Mobile app", de: "Masterprojekt · Mobile App" },
     text: {
