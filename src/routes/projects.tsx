@@ -32,9 +32,13 @@ function Projects() {
           >
             <div className="flex items-start justify-between gap-3">
               <FolderGit2 className="h-7 w-7 text-primary" />
-              {p.inProgress && (
+              {p.inProgress ? (
                 <span className="rounded-full bg-accent px-2.5 py-1 font-mono text-xs text-accent-foreground">
                   {t(UI.inProgress)}
+                </span>
+              ) : (
+                <span className="rounded-full bg-success/15 px-2.5 py-1 font-mono text-xs text-success">
+                  {t(UI.completed)}
                 </span>
               )}
             </div>
@@ -48,6 +52,17 @@ function Projects() {
                 </span>
               ))}
             </div>
+            {p.link && (
+              <a
+                href={p.link}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex items-center gap-2 self-start rounded-lg border border-border px-4 py-2 font-mono text-xs transition-colors hover:border-primary hover:text-primary"
+              >
+                <Github className="h-4 w-4" />
+                View on GitHub
+              </a>
+            )}
           </article>
         ))}
       </div>

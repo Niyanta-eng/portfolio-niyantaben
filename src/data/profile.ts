@@ -163,7 +163,7 @@ export const CERTIFICATIONS: { name: L; issuer: string; done: boolean }[] = [
   { name: { en: "Terraform (IaC)", de: "Terraform (IaC)" }, issuer: "Digital Career Institute (DCI)", done: false },
 ];
 
-export const PROJECTS: { title: string; kind: L; text: L; tags: string[]; inProgress?: boolean }[] = [
+export const PROJECTS: { title: string; kind: L; text: L; tags: string[]; inProgress?: boolean; link?: string }[] = [
   {
     title: "Terraform + AWS Project",
     kind: { en: "Cloud infrastructure", de: "Cloud-Infrastruktur" },
@@ -172,7 +172,7 @@ export const PROJECTS: { title: string; kind: L; text: L; tags: string[]; inProg
       de: "Bereitstellung von AWS-Infrastruktur vollständig als Code mit Terraform – Netzwerk, Compute und Sicherheit wiederholbar aufgebaut.",
     },
     tags: ["Terraform", "AWS", "IaC"],
-    inProgress: true,
+    link: "https://github.com/Niyanta-cloud/AWS-Serverless-Order-Management-System",
   },
   {
     title: "FoodLine",
