@@ -267,9 +267,14 @@ export const UI = {
   subject: { en: "Subject", de: "Betreff" },
   message: { en: "Message", de: "Nachricht" },
   send: { en: "Send message", de: "Nachricht senden" },
+  sending: { en: "Sending…", de: "Wird gesendet…" },
   sentNote: {
-    en: "Your email app opened with the message ready to send.",
-    de: "Ihr E-Mail-Programm wurde mit der fertigen Nachricht geöffnet.",
+    en: "Thanks — your message is on its way to my inbox.",
+    de: "Danke – deine Nachricht ist unterwegs in mein Postfach.",
+  },
+  sendError: {
+    en: "Something went wrong. Please email me directly at niyanta.patoliya95@gmail.com.",
+    de: "Etwas ist schiefgelaufen. Bitte schreib mir direkt an niyanta.patoliya95@gmail.com.",
   },
   faq: { en: "FAQ", de: "FAQ" },
   highlights: { en: "At a glance", de: "Auf einen Blick" },

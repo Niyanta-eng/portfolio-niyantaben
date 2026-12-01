@@ -27,13 +27,32 @@ const fieldClass =
 function Contact() {
   const { t } = usePrefs();
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const body = `${String(data.get("message"))}\n\n— ${String(data.get("name"))} (${String(data.get("email"))})`;
-    window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(String(data.get("subject")))}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setBusy(true);
+    setFailed(false);
+    try {
+      const res = await fetch("/api/public/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") ?? ""),
+          email: String(data.get("email") ?? ""),
+          subject: String(data.get("subject") ?? ""),
+          message: String(data.get("message") ?? ""),
+        }),
+      });
+      setSent(res.ok);
+      setFailed(!res.ok);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -75,11 +94,13 @@ function Contact() {
           </label>
           <button
             type="submit"
-            className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            disabled={busy}
+            className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
           >
-            {t(UI.send)}
+            {busy ? t(UI.sending) : t(UI.send)}
           </button>
           {sent && <p className="text-sm text-success">{t(UI.sentNote)}</p>}
+          {failed && <p className="text-sm text-destructive">{t(UI.sendError)}</p>}
         </form>
       </div>
 
