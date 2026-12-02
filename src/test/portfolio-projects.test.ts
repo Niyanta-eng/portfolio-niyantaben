@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { PROJECTS } from "@/data/profile";
+import { CERTIFICATIONS, PROJECTS, sortInProgressFirst } from "@/data/profile";
 
 const byTitle = (title: string) => PROJECTS.find((p) => p.title === title);
 
@@ -18,5 +18,20 @@ describe("Portfolio projects", () => {
 
     expect(p?.inProgress).toBeUndefined();
     expect(p?.link).toBe("https://github.com/Niyanta-cloud/AWS-Serverless-Order-Management-System");
+  });
+
+  it("always orders in-progress projects before completed ones", () => {
+    const ordered = sortInProgressFirst(PROJECTS, (p) => Boolean(p.inProgress));
+
+    expect(ordered[0]?.title).toBe("Cloud Engineer IHK");
+    expect(ordered[0]?.inProgress).toBe(true);
+  });
+
+  it("always orders in-progress certifications before completed ones", () => {
+    const ordered = sortInProgressFirst(CERTIFICATIONS, (c) => !c.done);
+
+    expect(ordered[0]?.done).toBe(false);
+    expect(ordered[1]?.done).toBe(false);
+    expect(ordered[2]?.done).toBe(true);
   });
 });

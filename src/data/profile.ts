@@ -164,6 +164,10 @@ export const CERTIFICATIONS: { name: L; issuer: string; done: boolean }[] = [
   { name: { en: "Terraform (IaC)", de: "Terraform (IaC)" }, issuer: "Digital Career Institute (DCI)", done: false },
 ];
 
+export function sortInProgressFirst<T>(items: readonly T[], isInProgress: (item: T) => boolean): T[] {
+  return [...items].sort((a, b) => Number(isInProgress(b)) - Number(isInProgress(a)));
+}
+
 export const PROJECTS: { title: string; kind: L; text: L; tags: string[]; inProgress?: boolean; link?: string }[] = [
   {
     title: "Terraform + AWS Project",

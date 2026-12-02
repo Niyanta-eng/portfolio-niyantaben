@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Award, CheckCircle2, Clock } from "lucide-react";
-import { CERTIFICATIONS, SKILLS, UI } from "@/data/profile";
+import { CERTIFICATIONS, SKILLS, UI, sortInProgressFirst } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
@@ -46,7 +46,7 @@ function Skills() {
       <section id="certifications" className="mt-20 scroll-mt-24">
         <SectionHeading index="02" title={t(UI.certifications)} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CERTIFICATIONS.map((c) => (
+          {sortInProgressFirst(CERTIFICATIONS, (c) => !c.done).map((c) => (
             <div key={c.name.en} className="flex flex-col rounded-xl border border-border bg-card p-5">
               <Award className="h-5 w-5 text-primary" />
               <h3 className="mt-3 font-semibold">{t(c.name)}</h3>

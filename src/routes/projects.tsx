@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FolderGit2, Github } from "lucide-react";
-import { PROFILE, PROJECTS, UI } from "@/data/profile";
+import { PROFILE, PROJECTS, UI, sortInProgressFirst } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
@@ -27,7 +27,7 @@ function Projects() {
     <div className="mx-auto max-w-5xl px-5 py-16">
       <SectionHeading index="01" title={t(UI.projectsTitle)} />
       <div className="grid gap-5 sm:grid-cols-2">
-        {PROJECTS.map((p) => (
+        {sortInProgressFirst(PROJECTS, (p) => Boolean(p.inProgress)).map((p) => (
           <article
             key={p.title}
             className="flex flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary"
