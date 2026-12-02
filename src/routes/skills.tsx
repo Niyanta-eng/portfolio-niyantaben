@@ -14,6 +14,8 @@ export const Route = createFileRoute("/skills")({
       },
       { property: "og:title", content: "Skills & Certifications — Niyantaben Patoliya" },
       { property: "og:description", content: "AWS, Azure, Terraform, Docker, Kubernetes, CI/CD, Linux, and more." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Skills,
@@ -23,7 +25,7 @@ function Skills() {
   const { t } = usePrefs();
   return (
     <div className="mx-auto max-w-5xl px-5 py-16">
-      <section>
+      <section id="technical-skills" className="scroll-mt-24">
         <SectionHeading index="01" title={t(UI.skillsTitle)} />
         <div className="grid gap-5 sm:grid-cols-2">
           {SKILLS.map((g) => (
@@ -41,7 +43,7 @@ function Skills() {
         </div>
       </section>
 
-      <section className="mt-20">
+      <section id="certifications" className="mt-20 scroll-mt-24">
         <SectionHeading index="02" title={t(UI.certifications)} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CERTIFICATIONS.map((c) => (

@@ -1,4 +1,4 @@
-import { Github, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { PROFILE, UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
 
@@ -16,6 +16,9 @@ export function SiteFooter() {
           </a>
           <a href={PROFILE.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-foreground">
             <Github className="h-4 w-4" /> GitHub
+          </a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-foreground">
+            <Linkedin className="h-4 w-4" /> LinkedIn
           </a>
           <span className="flex items-center gap-1.5">
             <MapPin className="h-4 w-4" /> {PROFILE.location}

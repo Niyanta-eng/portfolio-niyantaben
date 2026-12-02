@@ -14,6 +14,8 @@ export const Route = createFileRoute("/about")({
       },
       { property: "og:title", content: "About Niyantaben Patoliya" },
       { property: "og:description", content: "Experience, education, and languages of a Junior Cloud Engineer in Germany." },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: About,
@@ -65,17 +67,17 @@ function About() {
         </div>
       </section>
 
-      <section className="mt-20">
+      <section id="experience" className="mt-20 scroll-mt-24">
         <SectionHeading index="02" title={t(UI.experience)} />
         <Timeline items={EXPERIENCE} icon={Briefcase} />
       </section>
 
-      <section className="mt-20">
+      <section id="education" className="mt-20 scroll-mt-24">
         <SectionHeading index="03" title={t(UI.education)} />
         <Timeline items={EDUCATION} icon={GraduationCap} />
       </section>
 
-      <section className="mt-20">
+      <section id="languages" className="mt-20 scroll-mt-24">
         <SectionHeading index="04" title={t(UI.languages)} />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
           {LANGUAGES.map((l) => (

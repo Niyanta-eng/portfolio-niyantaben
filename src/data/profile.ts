@@ -6,6 +6,7 @@ export const PROFILE = {
   email: "niyanta.patoliya95@gmail.com",
   location: "Pegnitz, Germany",
   github: "https://github.com/Niyanta-cloud",
+  linkedin: "https://www.linkedin.com/in/niyantaben-patoliya-07007b164/",
   role: {
     en: "Junior Cloud Engineer | Software Developer",
     de: "Junior Cloud-Ingenieurin | Softwareentwicklerin",

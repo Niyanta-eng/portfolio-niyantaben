@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Github, Mail, MapPin } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { FAQ, PROFILE, UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -14,7 +14,9 @@ export const Route = createFileRoute("/contact")({
         content: "Get in touch with Niyantaben Patoliya, Junior Cloud Engineer based in Pegnitz, Germany. Open to remote, hybrid, and on-site roles.",
       },
       { property: "og:title", content: "Contact Niyantaben Patoliya" },
-      { property: "og:description", content: "Email, GitHub, and recruiter FAQ for a Junior Cloud Engineer in Germany." },
+      { property: "og:description", content: "Email, GitHub, LinkedIn, and recruiter FAQ for a Junior Cloud Engineer in Germany." },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Contact,
@@ -37,6 +39,9 @@ function Contact() {
           </p>
           <a href={PROFILE.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
             <Github className="h-4 w-4 text-primary" /> github.com/Niyanta-cloud
+          </a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground">
+            <Linkedin className="h-4 w-4 text-primary" /> linkedin.com/in/niyantaben-patoliya
           </a>
         </div>
       </div>

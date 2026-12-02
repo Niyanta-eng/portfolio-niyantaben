@@ -4,12 +4,26 @@ import { useState } from "react";
 import { PROFILE, UI } from "@/data/profile";
 import { usePrefs } from "@/lib/i18n";
 
-
 const LINKS = [
-  { to: "/about", label: UI.navAbout },
-  { to: "/skills", label: UI.navSkills },
-  { to: "/projects", label: UI.navProjects },
-  { to: "/contact", label: UI.navContact },
+  {
+    to: "/about",
+    label: UI.navAbout,
+    children: [
+      { hash: "experience", label: UI.experience },
+      { hash: "education", label: UI.education },
+      { hash: "languages", label: UI.languages },
+    ],
+  },
+  {
+    to: "/skills",
+    label: UI.navSkills,
+    children: [
+      { hash: "technical-skills", label: UI.skillsTitle },
+      { hash: "certifications", label: UI.certifications },
+    ],
+  },
+  { to: "/projects", label: UI.navProjects, children: [] },
+  { to: "/contact", label: UI.navContact, children: [] },
 ] as const;
 
 export function SiteHeader() {
@@ -20,23 +34,39 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 ring-2 ring-primary/40 text-primary">
-          <Cloud className="h-4 w-4" />
-        </div>
-
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary ring-2 ring-primary/40">
+            <Cloud className="h-4 w-4" />
+          </div>
           <span className="font-display text-base font-semibold tracking-tight sm:text-lg">{PROFILE.name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 text-sm font-medium md:flex">
           {LINKS.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "text-primary" }}
-            >
-              {t(l.label)}
-            </Link>
+            <div key={l.to} className="group relative py-5">
+              <Link
+                to={l.to}
+                className="text-muted-foreground transition-colors hover:text-foreground group-focus-within:text-foreground group-hover:text-foreground"
+                activeProps={{ className: "text-primary" }}
+              >
+                {t(l.label)}
+              </Link>
+              {l.children.length > 0 && (
+                <div className="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-2 opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div className="rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-lg">
+                    {l.children.map((child) => (
+                      <Link
+                        key={child.hash}
+                        to={l.to}
+                        hash={child.hash}
+                        className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                      >
+                        {t(child.label)}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
         </nav>
 
@@ -68,6 +98,7 @@ export function SiteHeader() {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-label="Menu"
+            aria-expanded={open}
             className="rounded-full border border-border p-2 text-muted-foreground md:hidden"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -75,17 +106,33 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <nav className="border-t border-border px-5 py-3 md:hidden">
+        <nav aria-label="Mobile navigation" className="border-t border-border px-5 py-3 md:hidden">
           {LINKS.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              onClick={() => setOpen(false)}
-              className="block py-2.5 text-sm font-medium text-muted-foreground"
-              activeProps={{ className: "text-primary" }}
-            >
-              {t(l.label)}
-            </Link>
+            <div key={l.to} className="py-1">
+              <Link
+                to={l.to}
+                onClick={() => setOpen(false)}
+                className="block py-2 text-sm font-medium text-muted-foreground"
+                activeProps={{ className: "text-primary" }}
+              >
+                {t(l.label)}
+              </Link>
+              {l.children.length > 0 && (
+                <div className="ml-3 border-l border-border pl-4">
+                  {l.children.map((child) => (
+                    <Link
+                      key={child.hash}
+                      to={l.to}
+                      hash={child.hash}
+                      onClick={() => setOpen(false)}
+                      className="block py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {t(child.label)}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </nav>
       )}
