@@ -29,6 +29,7 @@ const LINKS = [
 export function SiteHeader() {
   const { t, lang, setLang, dark, toggleDark } = usePrefs();
   const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
@@ -41,33 +42,52 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-7 text-sm font-medium md:flex">
-          {LINKS.map((l) => (
-            <div key={l.to} className="group relative py-5">
-              <Link
-                to={l.to}
-                className="text-muted-foreground transition-colors hover:text-foreground group-focus-within:text-foreground group-hover:text-foreground"
-                activeProps={{ className: "text-primary" }}
+          {LINKS.map((l) => {
+            const isOpen = openMenu === l.to;
+            return (
+              <div
+                key={l.to}
+                className="relative py-5"
+                onMouseEnter={() => l.children.length > 0 && setOpenMenu(l.to)}
+                onMouseLeave={() => setOpenMenu((cur) => (cur === l.to ? null : cur))}
+                onFocus={() => l.children.length > 0 && setOpenMenu(l.to)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setOpenMenu((cur) => (cur === l.to ? null : cur));
+                  }
+                }}
               >
-                {t(l.label)}
-              </Link>
-              {l.children.length > 0 && (
-                <div className="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-2 opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <div className="rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-lg">
-                    {l.children.map((child) => (
-                      <Link
-                        key={child.hash}
-                        to={l.to}
-                        hash={child.hash}
-                        className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-                      >
-                        {t(child.label)}
-                      </Link>
-                    ))}
+                <Link
+                  to={l.to}
+                  onClick={() => setOpenMenu(null)}
+                  className={`transition-colors hover:text-foreground ${isOpen ? "text-foreground" : "text-muted-foreground"}`}
+                  activeProps={{ className: "text-primary" }}
+                >
+                  {t(l.label)}
+                </Link>
+                {l.children.length > 0 && isOpen && (
+                  <div className="absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 pt-2">
+                    <div className="rounded-xl border border-border bg-popover p-2 text-popover-foreground shadow-lg">
+                      {l.children.map((child) => (
+                        <Link
+                          key={child.hash}
+                          to={l.to}
+                          hash={child.hash}
+                          onClick={(e) => {
+                            setOpenMenu(null);
+                            e.currentTarget.blur();
+                          }}
+                          className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                        >
+                          {t(child.label)}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-          ))}
+                )}
+              </div>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
